@@ -14,6 +14,9 @@ class DDR4_VRR(DDR4):
         TimingConstraint(level="Bank", preceding=["VRR"], following=["ACT", "VRR"], latency="nVRR"),
         TimingConstraint(level="Bank", preceding=["ACT"], following=["VRR"], latency="nRC"),
         TimingConstraint(level="Rank", preceding=["PREpb", "PREab"], following=["VRR"], latency="nRP"),
+        # VRR is ordered against REFab in both directions (matches DDR5_VRR).
+        TimingConstraint(level="Rank", preceding=["REFab"], following=["VRR"], latency="nRFC"),
+        TimingConstraint(level="Rank", preceding=["VRR"], following=["REFab"], latency="nVRR"),
     ]
 
     @classmethod

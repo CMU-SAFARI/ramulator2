@@ -33,6 +33,7 @@ def test_all_bank_refresh_without_scatter_keeps_all_at_once_schedule():
         timing_preset="DDR4_2400R",
         rank=4,
         nREFI=8,
+        nRFC=4,
     )
     dut = cs.ControllerUnderTest.make_generic_ddr(
         dram,
@@ -53,6 +54,7 @@ def test_all_bank_refresh_scatter_interval_staggers_scope_nodes():
         timing_preset="DDR4_2400R",
         rank=4,
         nREFI=16,
+        nRFC=4,
     )
     dut = cs.ControllerUnderTest.make_generic_ddr(
         dram,

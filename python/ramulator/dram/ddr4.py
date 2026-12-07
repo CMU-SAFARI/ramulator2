@@ -70,7 +70,8 @@ class DDR4(DRAMStandard):
         TimingConstraint(level="Rank", preceding=["PREpb", "PREab"], following=["REFab"], latency="nRP"),
         TimingConstraint(level="Rank", preceding=["RDA"], following=["REFab"], latency="nRP + nRTP"),
         TimingConstraint(level="Rank", preceding=["WRA"], following=["REFab"], latency="nCWL + nBL + nWR + nRP"),
-        TimingConstraint(level="Rank", preceding=["REFab"], following=["ACT", "PREab"], latency="nRFC"),
+        # JESD79-4C Section 4.21: only DES is valid between REFRESH and tRFC(min).
+        TimingConstraint(level="Rank", preceding=["REFab"], following=["ACT", "PREpb", "PREab", "REFab"], latency="nRFC"),
 
         # BankGroup — same-group CAS timing
         TimingConstraint(level="BankGroup", preceding=["RD", "RDA"], following=["RD", "RDA"], latency="nCCDL"),
