@@ -125,7 +125,7 @@ class LPDDR5(DRAMStandard):
         TimingConstraint(level="Bank", preceding=["WRA"], following=["ACT2"], latency="nCWL + nBL_min + 1 + nWR + nRP"),
 
         # Bank — per-bank refresh (JESD209-5C Tables 237 and 240; Figure 135).
-        TimingConstraint(level="Bank", preceding=["REFpb"], following=["ACT2"], latency="nRFCpb"),
+        TimingConstraint(level="Bank", preceding=["REFpb"], following=["ACT2", "REFpb"], latency="nRFCpb"),
         TimingConstraint(level="Bank", preceding=["ACT2"], following=["REFpb"], latency="nRC"),
         TimingConstraint(level="Bank", preceding=["PREpb"], following=["REFpb"], latency="nRP"),
         TimingConstraint(level="Bank", preceding=["RDA"], following=["REFpb"], latency="nRTP + nRP"),

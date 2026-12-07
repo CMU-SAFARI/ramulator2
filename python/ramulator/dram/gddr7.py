@@ -108,7 +108,7 @@ class GDDR7(DRAMStandard):
         TimingConstraint("Channel", ["PREpb", "PREab"], ["REFab", "RFMab"], "nRP"),
         TimingConstraint("Channel", ["RDA"], ["REFab", "RFMab"], "nRTPSB + nRP"),
         TimingConstraint("Channel", ["WRA"], ["REFab", "RFMab"], "nWL + nBL + nWR + nRP"),
-        TimingConstraint("Channel", ["REFab"], ["ACT", "PREab", "REFab", "REFpb", "RFMab", "RFMpb"], "nRFCab"),
+        TimingConstraint("Channel", ["REFab"], ["ACT", "PREpb", "PREab", "REFab", "REFpb", "RFMab", "RFMpb"], "nRFCab"),
 
         # Per-bank refresh. JESD239D Table 93 Note 1 (PDF p.219): REFpb to another bank waits tRREFD
         # inside a set; the tRFCpb pause between sets, which also holds RFMpb (§6.13, PDF p.220), is
@@ -122,7 +122,7 @@ class GDDR7(DRAMStandard):
         TimingConstraint("Bank", ["PREpb"], ["REFpb", "RFMpb"], "nRP"),
 
         # JESD239D Section 6.13 applies the refresh separation rules to RFM.
-        TimingConstraint("Channel", ["RFMab"], ["ACT", "PREab", "REFab", "REFpb", "RFMab", "RFMpb"], "nRFMab"),
+        TimingConstraint("Channel", ["RFMab"], ["ACT", "PREpb", "PREab", "REFab", "REFpb", "RFMab", "RFMpb"], "nRFMab"),
         TimingConstraint("Channel", ["RFMpb"], ["REFpb", "RFMpb", "ACT"], "nRREFD"),
         TimingConstraint("Channel", ["RFMpb"], ["REFab", "RFMab"], "nRFMpb"),
         TimingConstraint("Bank", ["RFMpb"], ["ACT", "REFpb", "RFMpb"], "nRFMpb"),
